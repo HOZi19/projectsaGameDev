@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://spawn_point_template"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(64, 16)
+
+[sub_resource type="Gradient" id="Gradient_spawn"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.2, 0.8, 1, 1, 0.1, 0.5, 0.8, 0.6, 0, 0.2, 0.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_spawn"]
+gradient = SubResource("Gradient_spawn")
+
+[node name="SpawnPoint" type="Node2D"]
+
+[node name="Marker" type="Marker2D" parent="."]
+gizmo_extents = 16.0
+
+[node name="LandingPlatform" type="StaticBody2D" parent="."]
+position = Vector2(0, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LandingPlatform"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="PlatformSprite" type="ColorRect" parent="LandingPlatform"]
+offset_left = -32.0
+offset_top = -8.0
+offset_right = 32.0
+offset_bottom = 8.0
+color = Color(0.2, 0.2, 0.3, 1)
+
+[node name="SpawnIndicator" type="Sprite2D" parent="."]
+modulate = Color(0.2, 0.8, 1, 0.5)
+scale = Vector2(2, 2)
